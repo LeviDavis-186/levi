@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>马术俱乐部全投资回本计算器</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: #f6f7fb;
+      color: #1f2a37;
+    }
+    body {
+      margin: 0;
+      padding: 32px 16px 48px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #d7dce3;
+      font-size: 14px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      font-size: 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.25);
+    }
+    .result-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .result-block {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+    }
+    .result-block h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 4px 0;
+    }
+    .note {
+      color: #475569;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>马术俱乐部全投资回本计算器</h1>
+
+    <div class="card">
+      <p class="section-title">一、马匹与运营核心参数</p>
+      <div class="grid">
+        <div>
+          <label for="experienceHorses">体验马数量（匹）</label>
+          <input id="experienceHorses" type="number" min="0" value="5" />
+        </div>
+        <div>
+          <label for="wildHorses">野骑马数量（匹）</label>
+          <input id="wildHorses" type="number" min="0" value="2" />
+        </div>
+        <div>
+          <label for="trainingHorses">培训马数量（匹）</label>
+          <input id="trainingHorses" type="number" min="0" value="3" />
+        </div>
+        <div>
+          <label for="rainDays">年雨天（天）</label>
+          <input id="rainDays" type="number" min="0" value="85" />
+        </div>
+        <div>
+          <label for="loadFactor">实际上座率（%）</label>
+          <input id="loadFactor" type="number" min="0" max="100" value="60" />
+        </div>
+        <div>
+          <label for="businessDays">年均营业天数</label>
+          <input id="businessDays" type="number" min="0" value="280" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-title">二、套餐定价（元）</p>
+      <div class="grid">
+        <div>
+          <label for="interactionPrice">马匹互动价</label>
+          <input id="interactionPrice" type="number" min="0" step="0.01" value="59" />
+        </div>
+        <div>
+          <label for="experiencePrice">游客体验价</label>
+          <input id="experiencePrice" type="number" min="0" step="0.01" value="113.5" />
+        </div>
+        <div>
+          <label for="wildPrice">户外野骑价</label>
+          <input id="wildPrice" type="number" min="0" step="0.01" value="468" />
+        </div>
+        <div>
+          <label for="trainingPrice">专业私教价</label>
+          <input id="trainingPrice" type="number" min="0" step="0.01" value="399" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-title">三、初始投资（一次性投入，元）</p>
+      <div class="grid">
+        <div>
+          <label for="landCost">土地年租金/购置（首期）</label>
+          <input id="landCost" type="number" min="0" value="100000" />
+        </div>
+        <div>
+          <label for="levelingCost">场地平整费</label>
+          <input id="levelingCost" type="number" min="0" value="30000" />
+        </div>
+        <div>
+          <label for="stableCost">马厩建设费</label>
+          <input id="stableCost" type="number" min="0" value="100000" />
+        </div>
+        <div>
+          <label for="arenaCost">训练场地建设</label>
+          <input id="arenaCost" type="number" min="0" value="50000" />
+        </div>
+        <div>
+          <label for="drainCost">排水系统</label>
+          <input id="drainCost" type="number" min="0" value="30000" />
+        </div>
+        <div>
+          <label for="fenceCost">栅栏+石渣地面</label>
+          <input id="fenceCost" type="number" min="0" value="24000" />
+        </div>
+        <div>
+          <label for="normalHorseCost">普通马单价（体验/野骑）</label>
+          <input id="normalHorseCost" type="number" min="0" value="10000" />
+        </div>
+        <div>
+          <label for="premiumHorseCost">优质马单价（培训）</label>
+          <input id="premiumHorseCost" type="number" min="0" value="14000" />
+        </div>
+        <div>
+          <label for="transportCost">马匹运输+检疫费</label>
+          <input id="transportCost" type="number" min="0" value="10000" />
+        </div>
+        <div>
+          <label for="gearCost">马具设备（鞍具/护具）</label>
+          <input id="gearCost" type="number" min="0" value="20000" />
+        </div>
+        <div>
+          <label for="feedingCost">饲养设备（草料架/饮水槽）</label>
+          <input id="feedingCost" type="number" min="0" value="30000" />
+        </div>
+        <div>
+          <label for="protectCost">人员护具（游客+教练）</label>
+          <input id="protectCost" type="number" min="0" value="10000" />
+        </div>
+        <div>
+          <label for="safetyCost">场地防护（防撞垫/急救设备）</label>
+          <input id="safetyCost" type="number" min="0" value="20000" />
+        </div>
+        <div>
+          <label for="licenseCost">资质审批费</label>
+          <input id="licenseCost" type="number" min="0" value="5000" />
+        </div>
+        <div>
+          <label for="insuranceCost">首年保险费（公共+马匹）</label>
+          <input id="insuranceCost" type="number" min="0" value="30000" />
+        </div>
+        <div>
+          <label for="receptionCost">接待区建设（前台/休息区）</label>
+          <input id="receptionCost" type="number" min="0" value="50000" />
+        </div>
+        <div>
+          <label for="officeCost">办公与后勤设施</label>
+          <input id="officeCost" type="number" min="0" value="30000" />
+        </div>
+        <div>
+          <label for="utilityCost">水电网改造</label>
+          <input id="utilityCost" type="number" min="0" value="20000" />
+        </div>
+        <div>
+          <label for="stockCost">初期物资储备（草料/清洁）</label>
+          <input id="stockCost" type="number" min="0" value="15000" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="section-title">四、月度固定成本（元）</p>
+      <div class="grid">
+        <div>
+          <label for="groomSalary">马童总月薪</label>
+          <input id="groomSalary" type="number" min="0" value="24000" />
+        </div>
+        <div>
+          <label for="frontDeskSalary">前台月薪</label>
+          <input id="frontDeskSalary" type="number" min="0" value="3500" />
+        </div>
+        <div>
+          <label for="coachSalary">教练底薪</label>
+          <input id="coachSalary" type="number" min="0" value="5500" />
+        </div>
+        <div>
+          <label for="horseCareCost">马匹月养护费/匹</label>
+          <input id="horseCareCost" type="number" min="0" value="1250" />
+        </div>
+        <div>
+          <label for="monthlyOps">月度场地运营（水电/维护）</label>
+          <input id="monthlyOps" type="number" min="0" value="4500" />
+        </div>
+        <div>
+          <label for="coachCommission">教练课时提成（元/小时）</label>
+          <input id="coachCommission" type="number" min="0" value="80" />
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="calculateButton">点击计算</button>
+    </div>
+
+    <div class="card" id="results">
+      <p class="section-title">计算结果</p>
+      <div class="result-grid">
+        <div class="result-block">
+          <h3>一、每日运营数据</h3>
+          <div class="result-item"><span>体验马最大承载</span><span id="experienceCapacity">0 人/天</span></div>
+          <div class="result-item"><span>野骑马最大承载</span><span id="wildCapacity">0 人/天</span></div>
+          <div class="result-item"><span>培训马最大承载</span><span id="trainingCapacity">0 人/天</span></div>
+          <div class="result-item"><span>总最大承载</span><span id="totalCapacity">0 人/天</span></div>
+          <div class="result-item"><span>实际接待（按上座率）</span><span id="actualVisitors">0 人/天</span></div>
+        </div>
+        <div class="result-block">
+          <h3>每日营收与成本</h3>
+          <div class="result-item"><span>每日营收</span><span id="dailyRevenue">0 元</span></div>
+          <div class="result-item"><span>每日固定成本</span><span id="dailyFixedCost">0 元</span></div>
+          <div class="result-item"><span>每日变动成本（教练提成）</span><span id="dailyVariableCost">0 元</span></div>
+          <div class="result-item"><span>每日总成本</span><span id="dailyTotalCost">0 元</span></div>
+          <div class="result-item"><span>每日净利润</span><span id="dailyNetProfit">0 元</span></div>
+        </div>
+        <div class="result-block">
+          <h3>二、年度运营数据</h3>
+          <div class="result-item"><span>马匹购置</span><span id="horsePurchase">0 元</span></div>
+          <div class="result-item"><span>场地基建</span><span id="siteConstruction">0 元</span></div>
+          <div class="result-item"><span>马匹配套</span><span id="horseSupport">0 元</span></div>
+          <div class="result-item"><span>安全合规</span><span id="safetyTotal">0 元</span></div>
+          <div class="result-item"><span>运营支撑</span><span id="opsSupport">0 元</span></div>
+          <div class="result-item"><span>总初始投资</span><span id="totalInitial">0 元</span></div>
+          <div class="result-item"><span>年度营收</span><span id="annualRevenue">0 元</span></div>
+          <div class="result-item"><span>年度固定成本</span><span id="annualFixedCost">0 元</span></div>
+          <div class="result-item"><span>年度变动成本</span><span id="annualVariableCost">0 元</span></div>
+          <div class="result-item"><span>年度总成本</span><span id="annualTotalCost">0 元</span></div>
+          <div class="result-item"><span>年度净利润</span><span id="annualNetProfit">0 元</span></div>
+        </div>
+        <div class="result-block">
+          <h3>三、回本周期核算</h3>
+          <div class="result-item"><span>回本周期</span><span id="paybackPeriod">0 年</span></div>
+          <p class="note">注：回本周期 = 总初始投资 ÷ 年均净利润（已扣除所有运营成本）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toNumber = (value) => {
+      const parsed = Number.parseFloat(value);
+      return Number.isFinite(parsed) ? parsed : 0;
+    };
+
+    const formatPeople = (value) => `${value.toFixed(1)} 人/天`;
+    const formatCurrency = (value) => `${value.toFixed(2)} 元`;
+
+    const calculate = () => {
+      const experienceHorses = toNumber(document.getElementById("experienceHorses").value);
+      const wildHorses = toNumber(document.getElementById("wildHorses").value);
+      const trainingHorses = toNumber(document.getElementById("trainingHorses").value);
+      const loadFactor = toNumber(document.getElementById("loadFactor").value) / 100;
+      const businessDays = toNumber(document.getElementById("businessDays").value);
+
+      const interactionPrice = toNumber(document.getElementById("interactionPrice").value);
+      const experiencePrice = toNumber(document.getElementById("experiencePrice").value);
+      const wildPrice = toNumber(document.getElementById("wildPrice").value);
+      const trainingPrice = toNumber(document.getElementById("trainingPrice").value);
+
+      const landCost = toNumber(document.getElementById("landCost").value);
+      const levelingCost = toNumber(document.getElementById("levelingCost").value);
+      const stableCost = toNumber(document.getElementById("stableCost").value);
+      const arenaCost = toNumber(document.getElementById("arenaCost").value);
+      const drainCost = toNumber(document.getElementById("drainCost").value);
+      const fenceCost = toNumber(document.getElementById("fenceCost").value);
+
+      const normalHorseCost = toNumber(document.getElementById("normalHorseCost").value);
+      const premiumHorseCost = toNumber(document.getElementById("premiumHorseCost").value);
+      const transportCost = toNumber(document.getElementById("transportCost").value);
+      const gearCost = toNumber(document.getElementById("gearCost").value);
+      const feedingCost = toNumber(document.getElementById("feedingCost").value);
+
+      const protectCost = toNumber(document.getElementById("protectCost").value);
+      const safetyCost = toNumber(document.getElementById("safetyCost").value);
+      const licenseCost = toNumber(document.getElementById("licenseCost").value);
+      const insuranceCost = toNumber(document.getElementById("insuranceCost").value);
+
+      const receptionCost = toNumber(document.getElementById("receptionCost").value);
+      const officeCost = toNumber(document.getElementById("officeCost").value);
+      const utilityCost = toNumber(document.getElementById("utilityCost").value);
+      const stockCost = toNumber(document.getElementById("stockCost").value);
+
+      const groomSalary = toNumber(document.getElementById("groomSalary").value);
+      const frontDeskSalary = toNumber(document.getElementById("frontDeskSalary").value);
+      const coachSalary = toNumber(document.getElementById("coachSalary").value);
+      const horseCareCost = toNumber(document.getElementById("horseCareCost").value);
+      const monthlyOps = toNumber(document.getElementById("monthlyOps").value);
+      const coachCommission = toNumber(document.getElementById("coachCommission").value);
+
+      const experienceCapacity = experienceHorses * 8;
+      const wildCapacity = wildHorses * 4;
+      const trainingCapacity = trainingHorses * 6;
+      const totalCapacity = experienceCapacity + wildCapacity + trainingCapacity;
+
+      const actualExperience = experienceCapacity * loadFactor;
+      const actualWild = wildCapacity * loadFactor;
+      const actualTraining = trainingCapacity * loadFactor;
+      const actualVisitors = totalCapacity * loadFactor;
+
+      const dailyRevenue =
+        (actualExperience / 2) * interactionPrice +
+        (actualExperience / 2) * experiencePrice +
+        actualWild * wildPrice +
+        actualTraining * trainingPrice;
+
+      const totalHorses = experienceHorses + wildHorses + trainingHorses;
+      const monthlyFixedCost =
+        groomSalary +
+        frontDeskSalary +
+        coachSalary +
+        horseCareCost * totalHorses +
+        monthlyOps;
+      const dailyFixedCost = monthlyFixedCost / 30;
+      const dailyVariableCost = actualTraining * coachCommission;
+      const dailyTotalCost = dailyFixedCost + dailyVariableCost;
+      const dailyNetProfit = dailyRevenue - dailyTotalCost;
+
+      const horsePurchase = normalHorseCost * (experienceHorses + wildHorses) + premiumHorseCost * trainingHorses;
+      const siteConstruction = landCost + levelingCost + stableCost + arenaCost + drainCost + fenceCost;
+      const horseSupport = transportCost + gearCost + feedingCost;
+      const safetyTotal = protectCost + safetyCost + licenseCost + insuranceCost;
+      const opsSupport = receptionCost + officeCost + utilityCost + stockCost;
+      const totalInitial = horsePurchase + siteConstruction + horseSupport + safetyTotal + opsSupport;
+
+      const annualRevenue = dailyRevenue * businessDays;
+      const annualFixedCost = monthlyFixedCost * 12;
+      const annualVariableCost = dailyVariableCost * businessDays;
+      const annualTotalCost = annualFixedCost + annualVariableCost;
+      const annualNetProfit = annualRevenue - annualTotalCost;
+      const paybackPeriod = annualNetProfit > 0 ? totalInitial / annualNetProfit : 0;
+
+      document.getElementById("experienceCapacity").textContent = `${experienceCapacity} 人/天（互动${experienceCapacity / 2}+体验${experienceCapacity / 2}）`;
+      document.getElementById("wildCapacity").textContent = `${wildCapacity} 人/天`;
+      document.getElementById("trainingCapacity").textContent = `${trainingCapacity} 人/天`;
+      document.getElementById("totalCapacity").textContent = `${totalCapacity} 人/天`;
+      document.getElementById("actualVisitors").textContent = formatPeople(actualVisitors);
+
+      document.getElementById("dailyRevenue").textContent = formatCurrency(dailyRevenue);
+      document.getElementById("dailyFixedCost").textContent = formatCurrency(dailyFixedCost);
+      document.getElementById("dailyVariableCost").textContent = formatCurrency(dailyVariableCost);
+      document.getElementById("dailyTotalCost").textContent = formatCurrency(dailyTotalCost);
+      document.getElementById("dailyNetProfit").textContent = formatCurrency(dailyNetProfit);
+
+      document.getElementById("horsePurchase").textContent = formatCurrency(horsePurchase);
+      document.getElementById("siteConstruction").textContent = formatCurrency(siteConstruction);
+      document.getElementById("horseSupport").textContent = formatCurrency(horseSupport);
+      document.getElementById("safetyTotal").textContent = formatCurrency(safetyTotal);
+      document.getElementById("opsSupport").textContent = formatCurrency(opsSupport);
+      document.getElementById("totalInitial").textContent = formatCurrency(totalInitial);
+
+      document.getElementById("annualRevenue").textContent = formatCurrency(annualRevenue);
+      document.getElementById("annualFixedCost").textContent = formatCurrency(annualFixedCost);
+      document.getElementById("annualVariableCost").textContent = formatCurrency(annualVariableCost);
+      document.getElementById("annualTotalCost").textContent = formatCurrency(annualTotalCost);
+      document.getElementById("annualNetProfit").textContent = formatCurrency(annualNetProfit);
+
+      document.getElementById("paybackPeriod").textContent = `${paybackPeriod.toFixed(1)} 年`;
+    };
+
+    document.getElementById("calculateButton").addEventListener("click", calculate);
+    calculate();
+  </script>
+</body>
+</html>
